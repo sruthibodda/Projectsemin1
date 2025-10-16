@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User List</title>
+  <!-- Axios CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    #userList {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0;
+      list-style: none;
+    }
+    .user-card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .user-card strong {
+      color: #1e90ff;
+    }
+    #loading, #error {
+      text-align: center;
+      font-size: 1.1em;
+      margin-top: 20px;
+    }
+    #error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h2>User List</h2>
+  <div id="loading">Loading users...</div>
+  <div id="error"></div>
+  <ul id="userList"></ul>
+
+  <script>
+    const userList = document.getElementById("userList");
+    const loading = document.getElementById("loading");
+    const errorDiv = document.getElementById("error");
+
+    axios.get("https://jsonplaceholder.typicode.com/users")
+      .then(response => {
+        const users = response.data;
+        loading.style.display = "none";
+
+        users.forEach(user => {
+          const li = document.createElement("li");
+          li.classList.add("user-card");
+          li.innerHTML = `
+            <strong>${user.name}</strong><br>
+            Email: ${user.email}<br>
+            Phone: ${user.phone}
+          `;
+          userList.appendChild(li);
+        });
+      })
+      .catch(error => {
+        loading.style.display = "none";
+        errorDiv.textContent = "Failed to fetch users.";
+      });
+  </script>
+</body>
+</html>
